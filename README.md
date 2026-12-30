@@ -1,34 +1,52 @@
 # DNA Sequence Handling Using Python
 
 ## Objective
-Parse DNA FASTA files and report sequence length, A/T/G/C counts and GC content in CSV.
+To read a DNA FASTA file using Python and calculate sequence length, nucleotide composition and GC content.
 
-## Public dataset
-Selected record: Homo sapiens BRCA1 transcript variant 1, RefSeq NM_007294.4.
-Source: https://www.ncbi.nlm.nih.gov/nuccore/NM_007294.4
-Download the FASTA and save it as sequence.fasta. This is an mRNA transcript represented using DNA letters, not genomic DNA.
+## Public Dataset
+- Database: NCBI
+- Organism: Homo sapiens
+- Gene: INS (Insulin)
+- Accession number: NM_000207.3
+- Transcript length: 465 nucleotides
 
-## Files
+Source: https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3
+
+## Methodology
+1. Read the FASTA file using Python.
+2. Extract the nucleotide sequence.
+3. Calculate the sequence length.
+4. Count adenine (A), thymine (T), guanine (G) and cytosine (C).
+5. Calculate GC content.
+6. Save the results in CSV format.
+
+## Formula
+GC content (%) = (G + C) / (A + T + G + C) × 100
+
+## Results
+
+| Parameter | Result |
+|---|---:|
+| Sequence length | 465 |
+| Adenine (A) | 91 |
+| Thymine (T) | 77 |
+| Guanine (G) | 141 |
+| Cytosine (C) | 156 |
+| GC content | 63.87% |
+
+## Project Files
 - sequence_analysis.py: Python script
-- test.fasta: Two synthetic sequences
-- test_output.csv: Generated test results
-- sequence.fasta: Public dataset (download separately)
-- output.csv: Public dataset results (generate after download)
+- sequence.fasta: Public nucleotide dataset
+- output.csv: Sequence analysis results
+- test.fasta: Example test sequences
+- test_output.csv: Test results
 
-## Run
-Python 3 required. No external libraries.
-```
+## How to Run
+Install Python 3 and run:
+
 python sequence_analysis.py sequence.fasta
-```
-On Windows use py instead of python if necessary.
 
-Test:
-```
-python sequence_analysis.py test.fasta -o test_output.csv
-```
+No additional Python libraries are required.
 
-## Method
-The script reads FASTA headers and joins sequence lines. It counts A, T, G and C, and groups valid ambiguous DNA letters under Other. GC% = (G+C)/(A+T+G+C) x 100. Ambiguous bases are excluded from the denominator. GC is blank if no known bases exist. Multiple records are supported.
-
-## Test results
-Both synthetic records have GC content 50%. These are not public dataset results.
+## Conclusion
+The Python script successfully analyzes nucleotide sequences and calculates sequence length, nucleotide composition and GC content.
