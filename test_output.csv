@@ -1,0 +1,3 @@
+Sequence ID,Length,A,T,G,C,Other,GC Content (%)
+Test_Sequence_1,6,2,1,2,1,0,50.0
+Test_Sequence_2,8,2,2,2,2,0,50.0
